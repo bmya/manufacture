@@ -101,4 +101,6 @@ class TestPurchaseMrpDistribution(TransactionCase):
         for move in distributed_moves:
             self.assertTrue(move.is_valued)
             self.assertEqual(move.quantity, 3)
+            self.assertEqual(move.product_uom_qty, 3)
+            self.assertEqual(move.distribution_bom_id, original_move.distribution_bom_id)
             self.assertEqual(move.value, 6)

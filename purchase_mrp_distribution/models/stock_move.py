@@ -34,6 +34,13 @@ class StockMove(models.Model):
                         "product_id": sml.product_id.id,
                         "purchase_line_id": move.purchase_line_id.id,
                         "uom_id": sml.uom_id.id,
+                        # The demand is what was distributed to this product:
+                        # without it the move shows "Demand 0" and the
+                        # backorder checks compare against 0.
+                        "product_uom_qty": sml.quantity,
+                        # Keep where the move comes from, as the generic one
+                        # is cancelled below.
+                        "distribution_bom_id": move.distribution_bom_id.id,
                         "state": "assigned",
                         "location_id": sml.location_id.id,
                         "location_dest_id": sml.location_dest_id.id,
